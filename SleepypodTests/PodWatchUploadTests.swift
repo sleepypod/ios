@@ -378,6 +378,65 @@ struct PodWatchSendTests {
         }
     }
 
+    @Test func rmssdGoesToThePodAsItsOwnMetricBesideSDNN() async {
+        guard let type = PodWatchUpload.Metric.hrvRMSSD.healthType else { return }
+        let store = WatchHealthStore()
+        watchNight(store)
+        store.quantities[type] = [reading(type, .secondUnit(with: .milli), 32)]
+        let (api, sent) = recordingPod(everything)
+        let health = service(store)
+        let report = await health.sendWatchData(api: api, side: .left, days: 2, now: now)
+        #expect(sent().filter { $0.0 == .hrvRMSSD }.map { $0.1.map(\.value) } == [[32]])
+        #expect(sent().filter { $0.0 == .hrvSDNN }.map { $0.1.map(\.value) } == [[40]])
+        #expect(report?.optional == 1)
+        #expect(report?.hrv == 1)
+        #expect(report?.breathing == 1)
+        #expect(health.podUploadError == nil)
+    }
+
+    @Test func aRefusedRMSSDReadStillSendsBreathingAndSDNN() async {
+        guard let type = PodWatchUpload.Metric.hrvRMSSD.healthType else { return }
+        let store = WatchHealthStore()
+        watchNight(store)
+        store.failing = [type]
+        let (api, sent) = recordingPod(everything)
+        let health = service(store)
+        let report = await health.sendWatchData(api: api, side: .left, days: 2, now: now)
+        #expect(!sent().contains { $0.0 == .hrvRMSSD })
+        #expect(report?.hrv == 1)
+        #expect(report?.breathing == 1)
+        #expect(health.podUploadError == nil)
+    }
+
+    private func night() throws -> SleepRecord {
+        let end = Int(now.timeIntervalSince1970)
+        return try JSONDecoder().decode(SleepRecord.self, from: Data(#"{"id":1,"side":"left","entered_bed_at":\#(end - 9 * 3600),"left_bed_at":\#(end)}"#.utf8))
+    }
+
+    @Test func theComparisonKeepsRMSSDApartFromSDNN() async throws {
+        guard let type = PodWatchUpload.Metric.hrvRMSSD.healthType else { return }
+        let store = WatchHealthStore()
+        watchNight(store)
+        store.quantities[type] = [reading(type, .secondUnit(with: .milli), 32)]
+        let health = service(store)
+        let comparison = await health.watchComparison(record: try night(), epochs: [], vitals: [])
+        #expect(comparison?.watchRMSSD.map(\.value) == [32])
+        #expect(comparison?.watchHRV.map(\.value) == [40])
+        #expect(health.readTypes.contains(HKQuantityType(type)))
+    }
+
+    @Test func aRefusedRMSSDReadLeavesTheComparisonWithoutAnError() async throws {
+        guard let type = PodWatchUpload.Metric.hrvRMSSD.healthType else { return }
+        let store = WatchHealthStore()
+        watchNight(store)
+        store.failing = [type]
+        let health = service(store)
+        let comparison = await health.watchComparison(record: try night(), epochs: [], vitals: [])
+        #expect(comparison?.watchRMSSD.isEmpty == true)
+        #expect(comparison?.watchHRV.map(\.value) == [40])
+        #expect(health.readError == nil)
+    }
+
     @Test func aReadingOutsideThePodsOwnBoundsIsDropped() {
         let pod = PodWatchUpload.Capabilities(sampleFields: [], metrics: [.init(metric: "blood_oxygen", min: 70, max: 100)])
         let samples = [PodWatchUpload.Sample(timestamp: 2, value: 96, end: 3, device: "Watch8,2"), PodWatchUpload.Sample(timestamp: 1, value: 60)]

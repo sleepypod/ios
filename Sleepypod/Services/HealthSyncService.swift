@@ -156,7 +156,9 @@ final class HealthSyncService {
         return types
     }
 
-    static let vitalsReadTypes: [HKQuantityTypeIdentifier] = [.heartRate, .heartRateVariabilitySDNN, .respiratoryRate]
+    static var vitalsReadTypes: [HKQuantityTypeIdentifier] {
+        [.heartRate, .heartRateVariabilitySDNN, .respiratoryRate] + [PodWatchUpload.Metric.hrvRMSSD.healthType].compactMap { $0 }
+    }
 
     var readTypes: Set<HKObjectType> {
         var types: Set<HKObjectType> = []
@@ -678,17 +680,22 @@ final class HealthSyncService {
             }
         }
         var heartRate: [WatchComparison.Reading] = [], hrv: [WatchComparison.Reading] = [], breathing: [WatchComparison.Reading] = []
+        var rmssd: [WatchComparison.Reading] = []
         if preferences.readVitals {
             heartRate = Self.watchReadings(await read("heart rate") { try await store.quantitySamples(.heartRate, start: start, end: end) },
                                            unit: .count().unitDivided(by: .minute()))
             hrv = Self.watchReadings(await read("HRV") { try await store.quantitySamples(.heartRateVariabilitySDNN, start: start, end: end) },
                                      unit: .secondUnit(with: .milli))
+            // Optional and newer than most Health grants: a refused read leaves the series out and is not an error.
+            if let type = PodWatchUpload.Metric.hrvRMSSD.healthType {
+                rmssd = Self.watchReadings((try? await store.quantitySamples(type, start: start, end: end)) ?? [], unit: .secondUnit(with: .milli))
+            }
             breathing = Self.watchReadings(await read("breathing") { try await store.quantitySamples(.respiratoryRate, start: start, end: end) },
                                            unit: .count().unitDivided(by: .minute()))
         }
         Log.health.notice("Watch samples kept: \(stages.count) stages, \(heartRate.count) HR, \(hrv.count) HRV, \(breathing.count) breathing")
         return WatchComparison.build(epochs: epochs, vitals: vitals, watchStages: stages,
-                                     watchHeartRate: heartRate, watchHRV: hrv, watchBreathing: breathing)
+                                     watchHeartRate: heartRate, watchHRV: hrv, watchBreathing: breathing, watchRMSSD: rmssd)
     }
 
     func sleepSamples(start: Date, end: Date) async -> [HKCategorySample] {

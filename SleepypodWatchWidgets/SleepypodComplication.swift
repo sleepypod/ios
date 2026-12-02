@@ -39,31 +39,53 @@ struct LauncherProvider: TimelineProvider {
     }
 }
 
+/// Matches the app: the moon-over-bed mark and IBM Plex Mono, with the dark-theme text colours.
+private enum Look {
+    static let text1 = Color(red: 0xEC / 255, green: 0xEC / 255, blue: 0xEC / 255)
+    static let text2 = Color(red: 0x8B / 255, green: 0x8B / 255, blue: 0x92 / 255)
+    static let warm = Color(red: 0xE0 / 255, green: 0x97 / 255, blue: 0x6A / 255)
+
+    static func mono(_ size: CGFloat, medium: Bool = false) -> Font {
+        .custom(medium ? "IBMPlexMono-Medm" : "IBMPlexMono", size: size)
+    }
+}
+
+private struct LogoMark: View {
+    var body: some View {
+        Image("LogoIcon")
+            .resizable()
+            .widgetAccentedRenderingMode(.fullColor)
+            .scaledToFit()
+            .padding(2)
+    }
+}
+
 struct LauncherView: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
         switch family {
         case .accessoryCorner:
-            Image(systemName: "bed.double.fill")
-                .font(.title2)
-                .widgetLabel("sleepypod")
+            LogoMark()
+                .clipShape(Circle())
+                .widgetLabel {
+                    Text("sleepypod").font(Look.mono(12))
+                }
         case .accessoryInline:
-            Label("sleepypod", systemImage: "bed.double.fill")
+            Text("sleepypod")
         case .accessoryRectangular:
-            HStack(spacing: 8) {
-                Image(systemName: "bed.double.fill").font(.title2)
-                VStack(alignment: .leading) {
-                    Text("sleepypod").font(.headline).widgetAccentable()
-                    Text("Bed controls").font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 10) {
+                LogoMark()
+                    .frame(width: 44, height: 44)
+                    .clipShape(Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("sleepypod").font(Look.mono(16, medium: true)).foregroundStyle(Look.text1)
+                    Text("BED").font(Look.mono(11)).tracking(0.9).foregroundStyle(Look.warm).widgetAccentable()
                 }
                 Spacer(minLength: 0)
             }
         default:
-            ZStack {
-                AccessoryWidgetBackground()
-                Image(systemName: "bed.double.fill").font(.title3).widgetAccentable()
-            }
+            LogoMark().clipShape(Circle())
         }
     }
 }

@@ -89,6 +89,9 @@ targets:
       path: SleepypodWatchWidgets/Info.plist
       properties:
         CFBundleDisplayName: sleepypod
+        UIAppFonts:
+          - IBMPlexMono-Regular.ttf
+          - IBMPlexMono-Medium.ttf
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 

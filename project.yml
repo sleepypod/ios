@@ -68,6 +68,29 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ZUR2343J7S
         SKIP_INSTALL: true
+    dependencies:
+      - target: SleepypodWatchWidgets
+
+  SleepypodWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: SleepypodWatchWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jonathanng.com.ios.sleepypod.watchkitapp.widgets
+        PRODUCT_NAME: SleepypodWatchWidgets
+        INFOPLIST_KEY_CFBundleDisplayName: sleepypod
+        TARGETED_DEVICE_FAMILY: 4
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ZUR2343J7S
+        SKIP_INSTALL: true
+    info:
+      path: SleepypodWatchWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: sleepypod
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
   SleepypodTests:
     type: bundle.unit-test

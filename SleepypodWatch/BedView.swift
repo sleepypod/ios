@@ -51,9 +51,10 @@ struct BedView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 let recording = if case .recording = recorder.phase() { true } else { false }
-                Button("Movement", systemImage: recording ? "record.circle.fill" : "waveform.path", action: showMovement)
+                let movement = Button("Movement", systemImage: recording ? "record.circle.fill" : "waveform.path", action: showMovement)
                     .foregroundStyle(recording ? .red : .primary)
-                    .accessibilityValue(recording ? "Recording" : "")
+                    .accessibilityLabel("Movement recorder")
+                if recording { movement.accessibilityValue("Recording") } else { movement }
             }
         }
         .sheet(isPresented: $choosingSide) { SidePicker() }

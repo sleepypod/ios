@@ -82,7 +82,7 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate {
     }
 }
 
-/// The bed first, the movement recorder a swipe down or a tap on Movement; an alarm takes over both.
+/// The bed first, the movement recorder a swipe down or a tap on Movement, and Bed leads back; an alarm takes over both.
 struct RootView: View {
     @Environment(RecordingController.self) private var controller
     @Environment(BedController.self) private var bed
@@ -97,7 +97,7 @@ struct RootView: View {
             } else {
                 TabView(selection: $page) {
                     BedView(showMovement: { withAnimation { page = .recorder } }).tag(Page.bed)
-                    RecorderView().tag(Page.recorder)
+                    RecorderView(showBed: { withAnimation { page = .bed } }).tag(Page.recorder)
                 }
                 .tabViewStyle(.verticalPage)
             }
@@ -117,6 +117,8 @@ struct RootView: View {
 struct RecorderView: View {
     @Environment(RecordingController.self) private var controller
     @State private var showingInfo = false
+    /// The Crown sets the length here, so the bed above needs a button as well as a swipe.
+    var showBed: () -> Void = {}
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
@@ -134,6 +136,10 @@ struct RecorderView: View {
         }
         .navigationTitle("Movement")
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                // A send finishes on this page, where its result shows.
+                Button("Bed", systemImage: "bed.double", action: showBed).disabled(controller.busy)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("About recording", systemImage: "info") { showingInfo = true }
             }

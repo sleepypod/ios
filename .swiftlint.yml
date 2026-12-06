@@ -1,6 +1,7 @@
 included:
   - Sleepypod
   - SleepypodWatch
+  - SleepypodWatchWidgets
   - Shared
 
 excluded:

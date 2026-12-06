@@ -87,6 +87,8 @@ struct RootView: View {
     @Environment(RecordingController.self) private var controller
     @Environment(BedController.self) private var bed
     @State private var page = Page.bed
+    /// Set by a tap on the complication, so the finished-night check on launch does not move off the bed.
+    @State private var openedOnBed = false
 
     enum Page { case bed, recorder }
 
@@ -103,12 +105,20 @@ struct RootView: View {
             }
         }
         .onAppear {
-            // A finished night waiting to be sent is the morning's one job.
-            if case .finished = controller.phase() { page = .recorder }
+            // A finished night waiting to be sent is the morning's one job, unless the complication asked for the bed.
+            if !openedOnBed, case .finished = controller.phase() { page = .recorder }
             #if DEBUG
             // `-previewPage movement` opens on the recorder for screenshots.
             if UserDefaults.standard.string(forKey: "previewPage") == "movement" { page = .recorder }
             #endif
+        }
+        .onOpenURL { url in
+            // The complication's tap (`sleepypod://bed`). A ringing alarm keeps its screen, and a send in progress
+            // finishes on the recorder page, where its result shows.
+            guard url.scheme == "sleepypod", url.host == "bed",
+                  bed.snapshot?.alarmSide == nil, !controller.busy else { return }
+            openedOnBed = true
+            page = .bed
         }
     }
 }

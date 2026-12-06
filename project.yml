@@ -68,6 +68,39 @@ targets:
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ZUR2343J7S
         SKIP_INSTALL: true
+    dependencies:
+      - target: SleepypodWatchWidgets
+
+  SleepypodWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: SleepypodWatchWidgets
+      # The app's own copies, so the fonts are not committed twice.
+      - path: Sleepypod/Resources/Fonts/IBMPlexMono-Regular.ttf
+        buildPhase: resources
+      - path: Sleepypod/Resources/Fonts/IBMPlexMono-Medium.ttf
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jonathanng.com.ios.sleepypod.watchkitapp.widgets
+        PRODUCT_NAME: SleepypodWatchWidgets
+        INFOPLIST_KEY_CFBundleDisplayName: sleepypod
+        TARGETED_DEVICE_FAMILY: 4
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ZUR2343J7S
+        SKIP_INSTALL: true
+    info:
+      path: SleepypodWatchWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: sleepypod
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UIAppFonts:
+          - IBMPlexMono-Regular.ttf
+          - IBMPlexMono-Medium.ttf
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
   SleepypodTests:
     type: bundle.unit-test

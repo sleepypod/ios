@@ -29,6 +29,7 @@ struct PodMovementCardView: View {
                 if let r = comparison?.correlation {
                     Text("r \(r.formatted(.number.precision(.fractionLength(2))))")
                         .font(.mono(11, relativeTo: .caption2)).foregroundStyle(Theme.text2)
+                        .accessibilityLabel("Correlation \(r.formatted(.number.precision(.fractionLength(2))))")
                 } else if loaded && !movement.isEmpty {
                     Text("\(movement.count) min").font(.mono(11, relativeTo: .caption2)).foregroundStyle(Theme.text2)
                 }
@@ -40,7 +41,7 @@ struct PodMovementCardView: View {
                     .font(.subheadline).foregroundStyle(Theme.text3)
                     .frame(maxWidth: .infinity, minHeight: 120)
             } else if let comparison {
-                WatchMotionChart(comparison: comparison, domain: movingSpan, height: 140)
+                WatchMotionChart(comparison: comparison, domain: movingSpan, height: 140, hourStride: 2)
             } else {
                 chart
             }
@@ -101,7 +102,10 @@ struct PodMovementCardView: View {
         }
         // The Watch is only comparable on the side its wearer sleeps on.
         if side == profile.defaultSide, let recording = watchRecording, let file = try? WatchMotionFile.decode(Data(contentsOf: recording.url)) {
-            comparison = WatchMotionComparison.build(file: file, pod: movement)
+            let shared = WatchMotionComparison.build(file: file, pod: movement)
+            // The card is the pod's whole night, so a recording that covers part of it doesn't hide the rest.
+            comparison = WatchMotionComparison(watch: shared.watch, pod: movement.map { .init(date: $0.date, value: Double($0.totalMovement)) },
+                                               span: shared.span, pairs: shared.pairs)
         }
         loaded = true
     }

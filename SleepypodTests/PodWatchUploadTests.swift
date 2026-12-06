@@ -138,6 +138,27 @@ struct PodWatchUploadTests {
         #expect(WatchMotionComparison.build(file: file, pod: []).watch.count == 10)
     }
 
+    @Test func aRecordingThatOutrunsTheBedRecordIsBucketedOnlyOverTheNight() {
+        // The Watch records an hour with a thrash at minute 50; the night's pod minutes end at 1...20.
+        let base: Int64 = 1_800_000_000_000
+        var bins = WatchMotionFile.Bins()
+        for minute in 0..<60 {
+            bins.startMs.append(base + Int64(minute) * 60_000)
+            bins.samples.append(100)
+            bins.meanMagnitude.append(1)
+            bins.magnitudeVariance.append(0)
+            bins.maxJerk.append(0)
+            bins.movingSamples.append(minute == 50 ? 1000 : 1)
+        }
+        let file = WatchMotionFile(recordedFromMs: base, recordedToMs: base + 60 * 60_000, timeZone: "UTC", utcOffsetSeconds: 0,
+                                   sampleRateHz: 50, binSeconds: 2, jerkThresholdGPerSecond: 1, device: "test", bins: bins)
+        let pod = (1...20).map { MovementRecord(id: $0, totalMovement: 2, date: Date(timeIntervalSince1970: 1_800_000_000 + Double($0) * 60)) }
+        let comparison = WatchMotionComparison.build(file: file, pod: pod)
+        #expect(comparison.watchBuckets.map(\.date.timeIntervalSince1970) == [0, 300, 600, 900].map { 1_800_000_000 + $0 })
+        #expect(comparison.watchBuckets.map(\.value) == [5, 5, 5, 5])
+        #expect(comparison.podBuckets.map(\.value) == [10, 10, 10, 10])
+    }
+
     @Test func correlationNeedsEnoughVaryingMinutes() {
         #expect(WatchMotionComparison.pearson((0..<5).map { (Double($0), Double($0)) }) == nil)
         let pairs = (0..<20).map { (pod: Double($0), watch: Double($0) * 2 + 1) }

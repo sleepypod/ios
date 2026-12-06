@@ -32,7 +32,7 @@ struct WatchComparisonView: View {
                     vitalCard(heartRateMetric(comparison))
                     vitalCard(hrvMetric(comparison))
                     vitalCard(breathingMetric(comparison))
-                    Text("Touch and hold any chart to read both sources at that minute. sleepypod's HRV is its own 5-minute variability index and the Watch's is SDNN from a few spot readings, so compare how they move, not their level. Agreement counts only minutes where the Watch recorded a stage.")
+                    Text("Touch and hold any chart to read both sources at that minute. sleepypod and the Watch calculate HRV differently, so compare how they move through the night, not their levels.\(comparison.watchRMSSD.isEmpty ? "" : " The Watch's SDNN and RMSSD are two separate calculations.") Agreement counts only minutes where the Watch recorded a stage.")
                         .font(.footnote).foregroundStyle(Theme.text3).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4)
                 } else if loaded {
                     ContentUnavailableView("No Apple Watch data", systemImage: "applewatch",
@@ -301,6 +301,8 @@ struct WatchComparisonView: View {
         let stat: String?
         let accessibility: String
         let footer: String
+        var rmssd: [WatchComparison.Reading] = []
+        var watchLabel: String = "Apple Watch"
     }
 
     private func podReadings(_ value: (VitalsRecord) -> Double?) -> [WatchComparison.Reading] {
@@ -327,7 +329,7 @@ struct WatchComparisonView: View {
                ours: podReadings(\.hrv), watch: comparison.watchHRV, watchTolerance: 20 * 60,
                stat: averagesText(comparison.hrv, decimals: 0, unit: "ms"),
                accessibility: averagesSummary("HRV", comparison.hrv, decimals: 0, unit: "milliseconds"),
-               footer: "Pod index vs SDNN")
+               footer: "sleepypod index vs SDNN", rmssd: comparison.watchRMSSD, watchLabel: "Watch SDNN")
     }
 
     private func breathingMetric(_ comparison: WatchComparison) -> Metric {
@@ -352,7 +354,7 @@ struct WatchComparisonView: View {
                     Text(stat).font(.mono(11, relativeTo: .caption2)).foregroundStyle(Theme.text2)
                 }
             }
-            if metric.ours.isEmpty && metric.watch.isEmpty {
+            if metric.ours.isEmpty && metric.watch.isEmpty && metric.rmssd.isEmpty {
                 Text("Neither source recorded this night").font(.subheadline).foregroundStyle(Theme.text2)
             } else {
                 Chart {
@@ -366,6 +368,10 @@ struct WatchComparisonView: View {
                             .foregroundStyle(Self.watchColor).lineStyle(StrokeStyle(lineWidth: 1.5))
                         PointMark(x: .value("Time", reading.date), y: .value(metric.unit, reading.value))
                             .foregroundStyle(Self.watchColor).symbolSize(metric.watch.count < 20 ? 24 : 10)
+                    }
+                    ForEach(metric.rmssd) { reading in
+                        PointMark(x: .value("Time", reading.date), y: .value(metric.unit, reading.value))
+                            .foregroundStyle(Theme.green).symbol(.diamond).symbolSize(20)
                     }
                     if let selection {
                         selectionRule(selection)
@@ -395,15 +401,15 @@ struct WatchComparisonView: View {
                 .chartXAxis { hourAxis }
                 .frame(height: 150)
                 .accessibilityElement()
-                .accessibilityLabel(metric.accessibility)
-                HStack(spacing: 14) {
-                    seriesKey("sleepypod", color: metric.color)
-                    seriesKey("Apple Watch", color: Self.watchColor)
-                    Spacer()
-                    Text(metric.watch.isEmpty ? "No Watch readings" : metric.footer)
-                        .font(.mono(11, relativeTo: .caption2)).foregroundStyle(Theme.text3)
+                .accessibilityLabel(metric.accessibility + rmssdSummary(metric))
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 14) { seriesKeys(metric) }
+                    VStack(alignment: .leading, spacing: 4) { seriesKeys(metric) }
                 }
                 .accessibilityHidden(true)
+                Text(metric.watch.isEmpty && metric.rmssd.isEmpty ? "No Watch readings" : metric.footer)
+                    .font(.mono(11, relativeTo: .caption2)).foregroundStyle(Theme.text2)
+                    .accessibilityHidden(true)
             }
         }
         .cardStyle()
@@ -415,7 +421,9 @@ struct WatchComparisonView: View {
         }
         let pod = WatchComparison.nearest(metric.ours, to: date, within: 120)
         let watch = WatchComparison.nearest(metric.watch, to: date, within: metric.watchTolerance)
-        return "\(date.formatted(date: .omitted, time: .shortened))  ·  \(text(pod)) / \(text(watch)) \(metric.unit)"
+        let rmssd = WatchComparison.nearest(metric.rmssd, to: date, within: metric.watchTolerance)
+        let extra = metric.rmssd.isEmpty ? "" : " · RMSSD \(text(rmssd)) \(metric.unit)"
+        return "\(date.formatted(date: .omitted, time: .shortened))  ·  \(text(pod)) / \(text(watch)) \(metric.unit)\(extra)"
     }
 
     private func selectionRule(_ date: Date) -> some ChartContent {
@@ -443,9 +451,25 @@ struct WatchComparisonView: View {
         return "\(title), night average sleepypod \(text(averages.ours)) \(unit), Watch \(text(averages.watch)) \(unit)"
     }
 
-    private func seriesKey(_ title: String, color: Color) -> some View {
+    private func rmssdSummary(_ metric: Metric) -> String {
+        guard let mean = WatchComparison.mean(metric.rmssd.map(\.value)) else { return "" }
+        return ", Watch RMSSD \(String(format: "%.\(metric.decimals)f", mean)) milliseconds from \(metric.rmssd.count) readings"
+    }
+
+    @ViewBuilder private func seriesKeys(_ metric: Metric) -> some View {
+        seriesKey("sleepypod", color: metric.color)
+        seriesKey(metric.watchLabel, color: Self.watchColor)
+        if !metric.rmssd.isEmpty { seriesKey("Watch RMSSD", color: Theme.green, symbol: "diamond.fill") }
+    }
+
+    /// A line swatch, or the point symbol for a series drawn without a line.
+    private func seriesKey(_ title: String, color: Color, symbol: String? = nil) -> some View {
         HStack(spacing: 5) {
-            Capsule().fill(color).frame(width: 12, height: 3)
+            if let symbol {
+                Image(systemName: symbol).font(.system(size: 7)).foregroundStyle(color).frame(width: 12)
+            } else {
+                Capsule().fill(color).frame(width: 12, height: 3)
+            }
             Text(title)
         }
         .font(.mono(11, relativeTo: .caption2)).foregroundStyle(Theme.text2)

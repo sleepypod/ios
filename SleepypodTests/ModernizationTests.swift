@@ -198,7 +198,9 @@ struct HealthSyncLifecycleTests {
         #expect(store.requestedReads.isEmpty)
         service.preferences.readVitals = true
         #expect(await service.requestAuthorization())
-        #expect(store.requestedReads == [HKQuantityType(.heartRate), HKQuantityType(.heartRateVariabilitySDNN), HKQuantityType(.respiratoryRate)])
+        // RMSSD joins the vitals where Health has it (iOS 27).
+        let vitals: [HKQuantityTypeIdentifier] = [.heartRate, .heartRateVariabilitySDNN, .respiratoryRate] + [PodWatchUpload.Metric.hrvRMSSD.healthType].compactMap { $0 }
+        #expect(store.requestedReads == Set(vitals.map { HKQuantityType($0) }))
         await service.syncRecent(api: MockClient(), podID: "test-pod", side: .left, demo: true)
         #expect(store.batches.isEmpty)
     }

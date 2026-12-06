@@ -82,7 +82,7 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate {
     }
 }
 
-/// The bed first, the movement recorder a swipe down; an alarm takes over both.
+/// The bed first, the movement recorder a swipe down or a tap on Movement, and Bed leads back; an alarm takes over both.
 struct RootView: View {
     @Environment(RecordingController.self) private var controller
     @Environment(BedController.self) private var bed
@@ -96,8 +96,8 @@ struct RootView: View {
                 AlarmView()
             } else {
                 TabView(selection: $page) {
-                    BedView().tag(Page.bed)
-                    RecorderView().tag(Page.recorder)
+                    BedView(showMovement: { withAnimation { page = .recorder } }).tag(Page.bed)
+                    RecorderView(showBed: { withAnimation { page = .bed } }).tag(Page.recorder)
                 }
                 .tabViewStyle(.verticalPage)
             }
@@ -105,6 +105,10 @@ struct RootView: View {
         .onAppear {
             // A finished night waiting to be sent is the morning's one job.
             if case .finished = controller.phase() { page = .recorder }
+            #if DEBUG
+            // `-previewPage movement` opens on the recorder for screenshots.
+            if UserDefaults.standard.string(forKey: "previewPage") == "movement" { page = .recorder }
+            #endif
         }
     }
 }
@@ -113,6 +117,8 @@ struct RootView: View {
 struct RecorderView: View {
     @Environment(RecordingController.self) private var controller
     @State private var showingInfo = false
+    /// The Crown sets the length here, so the bed above needs a button as well as a swipe.
+    var showBed: () -> Void = {}
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
@@ -130,6 +136,10 @@ struct RecorderView: View {
         }
         .navigationTitle("Movement")
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                // A send finishes on this page, where its result shows.
+                Button("Bed", systemImage: "bed.double", action: showBed).disabled(controller.busy)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("About recording", systemImage: "info") { showingInfo = true }
             }

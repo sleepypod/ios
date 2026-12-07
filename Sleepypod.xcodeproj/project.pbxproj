@@ -55,6 +55,7 @@
 		4AF19000D28A42DA513268E0 /* RecordingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A6FF64E72F4ED36D4A05386 /* RecordingController.swift */; };
 		4B76AE90EF4105BC911F5102 /* ScheduleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EF147CC5E285EB9FCF9DBB /* ScheduleManager.swift */; };
 		4C246C2258249AC5125AADAC /* StageChallenger.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3313CC2AC5F797597D9D9D4 /* StageChallenger.swift */; };
+		4E70AA8DB4D57CBCF3BD0AA6 /* IBMPlexMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A76D36286E623D5618D32EEF /* IBMPlexMono-Regular.ttf */; };
 		4F5BEB28BF7E5F3C71CF3E31 /* WatchMotionFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F63D97596C1E062CB7C4917A /* WatchMotionFile.swift */; };
 		4F63F27E044E74F21B5C8C9F /* PodWatchUploadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67659C6E8976240F7A29F4FA /* PodWatchUploadTests.swift */; };
 		53581400686FE861A24087AE /* CalibrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0553DF9686966CDE7AF58B /* CalibrationTests.swift */; };
@@ -73,6 +74,7 @@
 		62967FA9ACEFE8467A65B1B9 /* SnoreCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9A4C83F31E096F7C52FDED6 /* SnoreCaptureView.swift */; };
 		62A880105648B6EC58ED7CFA /* StageFeatureParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CEE8733293904F78BD28CD9 /* StageFeatureParityTests.swift */; };
 		6363D9DF1E8F01CF5B5D7B88 /* SanitizeIPTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E3176EB2A6FF2F190D09EC5 /* SanitizeIPTests.swift */; };
+		64FF8918DE4736BFA9E23B9C /* SleepypodComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68057303D685EF458AF40702 /* SleepypodComplication.swift */; };
 		650EC4F1527BA82FBF187755 /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68BEE347AC8D43152FFBEE7B /* SettingsManager.swift */; };
 		67DB457E3E2AF5AE9DCB628F /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89A040B405BEF4117A8324F /* UserProfile.swift */; };
 		6C0F81B81592C619E69DCF51 /* PodStageModelStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB458E75C3B462CF5B29AF9 /* PodStageModelStoreTests.swift */; };
@@ -160,6 +162,7 @@
 		D4E15DA7B269D87F0CCB9DBF /* WatchMotionReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5F8E3677668F3709EFC4ADD /* WatchMotionReceiver.swift */; };
 		D5D9989913D7AC299A9531E4 /* SleepProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A89CDBBC9BF2AAE10BA0302 /* SleepProfile.swift */; };
 		D6E26F612A74B9A7BE28C232 /* IBMPlexMono-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AC39EA7DCB2E1133715215F0 /* IBMPlexMono-Light.ttf */; };
+		D70DDDE996048030D4B01092 /* IBMPlexMono-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5C8D4D424A4CEC3378E85D58 /* IBMPlexMono-Medium.ttf */; };
 		D81EAE0FD3DA1C07FC06B43F /* DeviceSettingsCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 677BD56179BBE15ACC5E97C1 /* DeviceSettingsCardView.swift */; };
 		D9706DA4AC4F0D618FF78A16 /* NightPhasesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB15777D66DAF4DC889F469C /* NightPhasesStore.swift */; };
 		DA978EC7B69BEC856EF30085 /* TapGestureConfigView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCFDA266C4BF7ADCBDE06689 /* TapGestureConfigView.swift */; };
@@ -168,12 +171,14 @@
 		DD93EC2F6B715DA64823B351 /* WatchComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC9E0EBFB5977E7EA3DAED49 /* WatchComparisonView.swift */; };
 		DDD32E8E9BEF551EDE16D8C6 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3395E1B8972851D74677489D /* DesignSystem.swift */; };
 		DF9DA11C55532D5F8CFEA48B /* SensorStreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81EF4CCF024C14C6F5034605 /* SensorStreamService.swift */; };
+		E1078530E5DEA7CAE9A5A0E8 /* SleepypodWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BFE6D8AE88362F465AE97A3F /* SleepypodWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E14081657D38C6E39C493746 /* MockAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BA5BFA567D7FBA54153B602 /* MockAPIClient.swift */; };
 		E393C0FC7B5AA58821E621D9 /* DebugRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926C00E590B52F56707119E3 /* DebugRoute.swift */; };
 		E3F37CF054EAF939155DD257 /* PortableStageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4748383FAE314C9B618AD6E1 /* PortableStageModel.swift */; };
 		E41AEAF67CA5F7801B5A13EB /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5A1999947F6DB7202489B6C /* Haptics.swift */; };
 		E6661819B24B1F3364F913AF /* VitalsReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2495028E884905FC457615E /* VitalsReport.swift */; };
 		ECB32894E5D4CE2B77D4F6E3 /* PortableStageModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36CA3E2091E691163F71E3A2 /* PortableStageModelTests.swift */; };
+		ECF666A89ABD8C8FC26FECCE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CC08EE60D1D56421129E143A /* Assets.xcassets */; };
 		ED1BA2E1F213040F5DDAEC30 /* DeviceStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED50F23F24049CF0324CF1B /* DeviceStatus.swift */; };
 		F3F49E79F1F62B7FC77FF54C /* MockClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F0D2022B6D8AF6E35D4562 /* MockClient.swift */; };
 		F43BB4E4BD6341C7700A6480 /* PhaseBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EFD212CB1C1A249CAD940C8 /* PhaseBlockView.swift */; };
@@ -192,6 +197,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = DA66F8DC293B6B7F9BDC21B5;
 			remoteInfo = Sleepypod;
+		};
+		DF68158A8DA879A2A4321A27 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4D367879AC27A1F41611261E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 18D76CE3F0611674BB26E97A;
+			remoteInfo = SleepypodWatchWidgets;
 		};
 		E95BD1DB06475207E57911F1 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -219,6 +231,17 @@
 				C234367C2067A4180E150C1F /* SleepypodWatch.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F30ECCEA012B11E03727D2C9 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E1078530E5DEA7CAE9A5A0E8 /* SleepypodWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -277,6 +300,7 @@
 		489B1791FCB967E58E8D40F6 /* SensorFrames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorFrames.swift; sourceTree = "<group>"; };
 		4A8BAD843B5F8A9CD181A2AE /* TempScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempScreen.swift; sourceTree = "<group>"; };
 		4BE210E5A8FC6945D3DE384C /* ServiceRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceRowView.swift; sourceTree = "<group>"; };
+		4D10FBAC10A1D6431C7957A3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4D36319CCA9F03AAB322E21E /* SleepScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepScreen.swift; sourceTree = "<group>"; };
 		4F4EAF0885B4206D02501DC8 /* StatusManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusManager.swift; sourceTree = "<group>"; };
 		4FF755316550B89052F80058 /* StageLanesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageLanesTests.swift; sourceTree = "<group>"; };
@@ -294,6 +318,7 @@
 		6594CE3CD551E70CDB9A70A6 /* HealthAccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAccessView.swift; sourceTree = "<group>"; };
 		67659C6E8976240F7A29F4FA /* PodWatchUploadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PodWatchUploadTests.swift; sourceTree = "<group>"; };
 		677BD56179BBE15ACC5E97C1 /* DeviceSettingsCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSettingsCardView.swift; sourceTree = "<group>"; };
+		68057303D685EF458AF40702 /* SleepypodComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepypodComplication.swift; sourceTree = "<group>"; };
 		68BEE347AC8D43152FFBEE7B /* SettingsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsManager.swift; sourceTree = "<group>"; };
 		6E6D8E18E6C513B3608AC239 /* PodWatchUpload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PodWatchUpload.swift; sourceTree = "<group>"; };
 		701ABC0806DCA609182E200C /* TempSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempSliderView.swift; sourceTree = "<group>"; };
@@ -356,6 +381,7 @@
 		B9A4C83F31E096F7C52FDED6 /* SnoreCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnoreCaptureView.swift; sourceTree = "<group>"; };
 		BACCA7BD3D78B0D77B37A536 /* BothSidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BothSidesView.swift; sourceTree = "<group>"; };
 		BED50F23F24049CF0324CF1B /* DeviceStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceStatus.swift; sourceTree = "<group>"; };
+		BFE6D8AE88362F465AE97A3F /* SleepypodWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SleepypodWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0CE0B091E8A6DFD8147F871 /* SnoreAudioCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnoreAudioCapture.swift; sourceTree = "<group>"; };
 		C1287F50609E837343ABE038 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C1C013D953D18958F2C4B435 /* AdaptiveSimulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveSimulator.swift; sourceTree = "<group>"; };
@@ -366,6 +392,7 @@
 		C803665AE72E33B8B50730E9 /* PodDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PodDiscovery.swift; sourceTree = "<group>"; };
 		C8D0A8FB2F4BBBA27661F94F /* SleepypodWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SleepypodWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CB85BC15DC6D3030C728B6FC /* Side.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Side.swift; sourceTree = "<group>"; };
+		CC08EE60D1D56421129E143A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CCB9B2C20054DF2DEFE406E5 /* TempBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempBackdrop.swift; sourceTree = "<group>"; };
 		CCFDA266C4BF7ADCBDE06689 /* TapGestureConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapGestureConfigView.swift; sourceTree = "<group>"; };
 		CFB77E8BC025FA94E17FEF34 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
@@ -486,6 +513,7 @@
 				CB1F0598BD16F0631EF16962 /* SleepypodTests */,
 				F1E22FC9A1CAD07AD1718C18 /* SleepypodUITests */,
 				F0FBBB58B1E099DB9410481F /* SleepypodWatch */,
+				BE263007998C55FBE4FE3793 /* SleepypodWatchWidgets */,
 				5AB86CD34B74128771C1B77A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -506,6 +534,7 @@
 				B31B3D5B917F4A4D5DD9E99D /* SleepypodTests.xctest */,
 				A4B9728437117BA2D2E88EAC /* SleepypodUITests.xctest */,
 				C8D0A8FB2F4BBBA27661F94F /* SleepypodWatch.app */,
+				BFE6D8AE88362F465AE97A3F /* SleepypodWatchWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -597,6 +626,16 @@
 				D2495028E884905FC457615E /* VitalsReport.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		BE263007998C55FBE4FE3793 /* SleepypodWatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				CC08EE60D1D56421129E143A /* Assets.xcassets */,
+				4D10FBAC10A1D6431C7957A3 /* Info.plist */,
+				68057303D685EF458AF40702 /* SleepypodComplication.swift */,
+			);
+			path = SleepypodWatchWidgets;
 			sourceTree = "<group>";
 		};
 		CB1F0598BD16F0631EF16962 /* SleepypodTests */ = {
@@ -784,6 +823,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		18D76CE3F0611674BB26E97A /* SleepypodWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FCB733D3104B8647EB132168 /* Build configuration list for PBXNativeTarget "SleepypodWatchWidgets" */;
+			buildPhases = (
+				E091EA84173E9016E0ED546F /* Sources */,
+				983B4B03D85D70958DA717A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SleepypodWatchWidgets;
+			packageProductDependencies = (
+			);
+			productName = SleepypodWatchWidgets;
+			productReference = BFE6D8AE88362F465AE97A3F /* SleepypodWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		BF06DBF6CAB62C58B7AECD55 /* SleepypodUITests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AAAB90935EA08656E2347DF9 /* Build configuration list for PBXNativeTarget "SleepypodUITests" */;
@@ -847,10 +904,12 @@
 			buildPhases = (
 				5ABAB828E8CF1A4244519C40 /* Sources */,
 				331EDA5B9E78A0DFB11F7E90 /* Resources */,
+				F30ECCEA012B11E03727D2C9 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				48A3822F60BA196004CF6BB1 /* PBXTargetDependency */,
 			);
 			name = SleepypodWatch;
 			packageProductDependencies = (
@@ -868,6 +927,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					18D76CE3F0611674BB26E97A = {
+						DevelopmentTeam = ZUR2343J7S;
+						ProvisioningStyle = Automatic;
+					};
 					BF06DBF6CAB62C58B7AECD55 = {
 						TestTargetID = DA66F8DC293B6B7F9BDC21B5;
 					};
@@ -882,7 +945,6 @@
 				};
 			};
 			buildConfigurationList = FD0426B27C7B16C5827EF761 /* Build configuration list for PBXProject "Sleepypod" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -892,6 +954,7 @@
 			mainGroup = 3B37E02D8C926F0693D831AD;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			productRefGroup = 5AB86CD34B74128771C1B77A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -899,6 +962,7 @@
 				D8808AABD4784645491292FA /* SleepypodTests */,
 				BF06DBF6CAB62C58B7AECD55 /* SleepypodUITests */,
 				FE325996E9C6510FD9FA4A2A /* SleepypodWatch */,
+				18D76CE3F0611674BB26E97A /* SleepypodWatchWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -924,6 +988,16 @@
 				0888B106CC86FB2F3C652F8D /* PrivacyInfo.xcprivacy in Resources */,
 				6EEC4EF85940E1B806924E51 /* SleepStageChallenger.card.json in Resources */,
 				1201459B0B50A7E1250D248B /* openapi.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		983B4B03D85D70958DA717A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ECF666A89ABD8C8FC26FECCE /* Assets.xcassets in Resources */,
+				D70DDDE996048030D4B01092 /* IBMPlexMono-Medium.ttf in Resources */,
+				4E70AA8DB4D57CBCF3BD0AA6 /* IBMPlexMono-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1131,9 +1205,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E091EA84173E9016E0ED546F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64FF8918DE4736BFA9E23B9C /* SleepypodComplication.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		48A3822F60BA196004CF6BB1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 18D76CE3F0611674BB26E97A /* SleepypodWatchWidgets */;
+			targetProxy = DF68158A8DA879A2A4321A27 /* PBXContainerItemProxy */;
+		};
 		610EE67DFD328B8721CF92E5 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = DA66F8DC293B6B7F9BDC21B5 /* Sleepypod */;
@@ -1259,6 +1346,26 @@
 			};
 			name = Release;
 		};
+		3EBA875AC3C0D05BA3A54A89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = ZUR2343J7S;
+				INFOPLIST_FILE = SleepypodWatchWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = sleepypod;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonathanng.com.ios.sleepypod.watchkitapp.widgets;
+				PRODUCT_NAME = SleepypodWatchWidgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
 		4C5EDF391D34517E65590363 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1298,6 +1405,26 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sleepypod.app/Sleepypod";
 			};
 			name = Release;
+		};
+		8E8DF0DA4871353C36F19F5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = ZUR2343J7S;
+				INFOPLIST_FILE = SleepypodWatchWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = sleepypod;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonathanng.com.ios.sleepypod.watchkitapp.widgets;
+				PRODUCT_NAME = SleepypodWatchWidgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
 		};
 		9670DA9A4FDEBDF4DB82379B /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -1472,6 +1599,15 @@
 			buildConfigurations = (
 				FB11071E91404B690F129380 /* Debug */,
 				E09F7308499003756A7D31AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FCB733D3104B8647EB132168 /* Build configuration list for PBXNativeTarget "SleepypodWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8E8DF0DA4871353C36F19F5D /* Debug */,
+				3EBA875AC3C0D05BA3A54A89 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -173,6 +173,7 @@
 		DF9DA11C55532D5F8CFEA48B /* SensorStreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81EF4CCF024C14C6F5034605 /* SensorStreamService.swift */; };
 		E1078530E5DEA7CAE9A5A0E8 /* SleepypodWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BFE6D8AE88362F465AE97A3F /* SleepypodWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E14081657D38C6E39C493746 /* MockAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BA5BFA567D7FBA54153B602 /* MockAPIClient.swift */; };
+		E33E37A38A66B6F970D9D99F /* FreeSleepSettingsDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73500917E0AA05F8574E018 /* FreeSleepSettingsDecodingTests.swift */; };
 		E393C0FC7B5AA58821E621D9 /* DebugRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926C00E590B52F56707119E3 /* DebugRoute.swift */; };
 		E3F37CF054EAF939155DD257 /* PortableStageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4748383FAE314C9B618AD6E1 /* PortableStageModel.swift */; };
 		E41AEAF67CA5F7801B5A13EB /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5A1999947F6DB7202489B6C /* Haptics.swift */; };
@@ -374,6 +375,7 @@
 		B31B3D5B917F4A4D5DD9E99D /* SleepypodTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SleepypodTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B377B20C619D8127CE16AEF7 /* AICurvePromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AICurvePromptView.swift; sourceTree = "<group>"; };
 		B5CB2ABDFB609592AB94357C /* ModernizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModernizationTests.swift; sourceTree = "<group>"; };
+		B73500917E0AA05F8574E018 /* FreeSleepSettingsDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreeSleepSettingsDecodingTests.swift; sourceTree = "<group>"; };
 		B7ADF7C27937207223FDBAD9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B7C94AEB5A7EF2FE53231869 /* VitalsRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VitalsRecord.swift; sourceTree = "<group>"; };
 		B881147C7D2F0ADEBAD1AD02 /* openapi.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = openapi.json; sourceTree = "<group>"; };
@@ -643,6 +645,7 @@
 			children = (
 				D6C912771F382B78E930512C /* AdaptiveSimulatorTests.swift */,
 				DE0553DF9686966CDE7AF58B /* CalibrationTests.swift */,
+				B73500917E0AA05F8574E018 /* FreeSleepSettingsDecodingTests.swift */,
 				2BC5C59E43F3180AD07E5304 /* HealthBackgroundSyncTests.swift */,
 				AC70CD7C5F0C026275B7EFF6 /* InternetToggleTests.swift */,
 				1BA5BFA567D7FBA54153B602 /* MockAPIClient.swift */,
@@ -959,10 +962,10 @@
 			projectRoot = "";
 			targets = (
 				DA66F8DC293B6B7F9BDC21B5 /* Sleepypod */,
-				D8808AABD4784645491292FA /* SleepypodTests */,
-				BF06DBF6CAB62C58B7AECD55 /* SleepypodUITests */,
 				FE325996E9C6510FD9FA4A2A /* SleepypodWatch */,
 				18D76CE3F0611674BB26E97A /* SleepypodWatchWidgets */,
+				D8808AABD4784645491292FA /* SleepypodTests */,
+				BF06DBF6CAB62C58B7AECD55 /* SleepypodUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -1019,6 +1022,7 @@
 			files = (
 				76F2CAC09736F972160EA15B /* AdaptiveSimulatorTests.swift in Sources */,
 				53581400686FE861A24087AE /* CalibrationTests.swift in Sources */,
+				E33E37A38A66B6F970D9D99F /* FreeSleepSettingsDecodingTests.swift in Sources */,
 				BAF1104FA0A43D228909155C /* HealthBackgroundSyncTests.swift in Sources */,
 				BC37EEEE2AD3A4072D8141B0 /* InternetToggleTests.swift in Sources */,
 				E14081657D38C6E39C493746 /* MockAPIClient.swift in Sources */,

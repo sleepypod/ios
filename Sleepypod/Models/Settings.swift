@@ -109,5 +109,5 @@ struct PodSettings: Codable, Sendable {
     var primePodDaily: PrimePodDaily
     var temperatureFormat: TemperatureFormat
     var rebootDaily: Bool
-    var rebootTime: String  // "HH:mm"
+    var rebootTime: String?  // "HH:mm" — absent from free-sleep's /api/settings
 }

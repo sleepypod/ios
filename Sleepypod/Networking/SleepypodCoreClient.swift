@@ -103,7 +103,8 @@ final class SleepypodCoreClient: SleepypodProtocol, @unchecked Sendable {
         deviceInput["timezone"] = settings.timeZone
         deviceInput["temperatureUnit"] = settings.temperatureFormat == .fahrenheit ? "F" : "C"
         deviceInput["rebootDaily"] = settings.rebootDaily
-        deviceInput["rebootTime"] = settings.rebootTime.isEmpty ? "03:00" : settings.rebootTime
+        let rebootTime = settings.rebootTime ?? ""
+        deviceInput["rebootTime"] = rebootTime.isEmpty ? "03:00" : rebootTime
         deviceInput["primePodDaily"] = primePodEnabled
         deviceInput["primePodTime"] = primePodTime
 

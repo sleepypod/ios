@@ -161,7 +161,7 @@ struct DeviceSettingsCardView: View {
     }
 
     private func syncRebootTime() {
-        let timeStr = settingsManager.settings?.rebootTime ?? "03:00"
+        let timeStr = (settingsManager.settings?.rebootTime ?? nil) ?? "03:00"
         let parts = timeStr.split(separator: ":")
         if parts.count == 2,
            let hour = Int(parts[0]),
